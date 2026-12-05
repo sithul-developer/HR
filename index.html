@@ -1,49 +1,93 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <!-- =========================================
+         FAVICON - BASE64 PNG
+         ========================================= -->
+    <link
+        rel="icon"
+        type="image/png"
+        sizes="64x64"
+        href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAQAElEQVR4Adx6eZgdxXXvOaequ++dubNKowWEBEJikcCYJRiJbWTQalYH6WG+PPwcf35O8mI7yQd8PNuJJ7xAwMZ++eJ8Ly82n+"
+    >
+
+    <!-- Apple Touch Icon -->
+    <link
+        rel="apple-touch-icon"
+        href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAQAElEQVR4Adx6eZgdxXXvOaequ++dubNKowWEBEJikcCYJRiJbWTQalYH6WG+PPwcf35O8mI7yQd8PNuJJ7xAwMZ++eJ8Ly82n+"
+    >
+
+    <!-- Theme & Mobile Settings -->
     <meta name="theme-color" content="#007B5F">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Auto Report AI">
     <meta name="mobile-web-app-capable" content="yes">
+
     <title>HR Staff Profile</title>
 
     <style>
         :root {
-            --brand-green:        #007B5F;
-            --brand-green-dark:   #005E48;
-            --brand-green-light:  #1A9B7C;
-            --brand-green-soft:   #E3F2ED;
-            --bg:                 #F4F8F6;
-            --border:             #DCE8E3;
-            --ptms-primary:       #007B5F;
-            --bg-page:            #F4F8F6;
-            --bg-surface:         #FFFFFF;
-            --border-soft:        #DCE8E3;
-            --text-primary:       #0F3D31;
-            --text-secondary:     #4A7A6B;
-            --text-muted:         #8AA79C;
-            --brand-gradient:     linear-gradient(135deg, #007B5F 0%, #1A9B7C 100%);
+            --brand-green: #007B5F;
+            --brand-green-dark: #005E48;
+            --brand-green-light: #1A9B7C;
+            --brand-green-soft: #E3F2ED;
+
+            --bg: #F4F8F6;
+            --border: #DCE8E3;
+
+            --ptms-primary: #007B5F;
+            --bg-page: #F4F8F6;
+            --bg-surface: #FFFFFF;
+            --border-soft: #DCE8E3;
+
+            --text-primary: #0F3D31;
+            --text-secondary: #4A7A6B;
+            --text-muted: #8AA79C;
+
+            --brand-gradient: linear-gradient(
+                135deg,
+                #007B5F 0%,
+                #1A9B7C 100%
+            );
         }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-        html, body {
+        html,
+        body {
             width: 100%;
             height: 100%;
             overflow: hidden;
             background: var(--bg-page);
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+            font-family:
+                'Segoe UI',
+                system-ui,
+                -apple-system,
+                sans-serif;
+
             -webkit-font-smoothing: antialiased;
         }
+
+        /* =========================================
+           FULLSCREEN APPLICATION
+           ========================================= */
 
         .fullscreen-wrapper {
             position: fixed;
             inset: 0;
             width: 100%;
             height: 100%;
+            height: 100dvh;
             background: var(--bg-page);
         }
 
@@ -52,6 +96,7 @@
             height: 100%;
             border: none;
             display: block;
+
             opacity: 0;
             transition: opacity 0.4s ease;
         }
@@ -63,56 +108,131 @@
         /* =========================================
            BOOT LOADER
            ========================================= */
+
         #bootLoader {
-            position: fixed; inset: 0; background: var(--bg); z-index: 9999;
-            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            position: fixed;
+            inset: 0;
+
+            background: var(--bg);
+
+            z-index: 9999;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+
             transition: opacity 0.3s ease;
         }
-        #bootLoader.hidden { opacity: 0; pointer-events: none; }
+
+        #bootLoader.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
         .boot-spinner {
-            width: 40px; height: 40px;
+            width: 40px;
+            height: 40px;
+
             border: 3px solid var(--border);
             border-top-color: var(--ptms-primary);
+
             border-radius: 50%;
+
             animation: spin 0.8s linear infinite;
+
             margin-bottom: 16px;
         }
-        @keyframes spin { to { transform: rotate(360deg); } }
 
-        /* Status text with animated dots */
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* =========================================
+           LOADING STATUS
+           ========================================= */
+
         .boot-status {
             font-size: 14px;
             font-weight: 500;
+
             color: var(--text-secondary);
+
             display: inline-flex;
             align-items: baseline;
         }
+
         .boot-status .dots::after {
             content: '';
+
             display: inline-block;
             width: 1.2em;
+
             text-align: left;
+
             animation: dots 1.6s steps(4, end) infinite;
         }
-        @keyframes dots {
-            0%   { content: ''; }
-            25%  { content: '.'; }
-            50%  { content: '..'; }
-            75%  { content: '...'; }
-            100% { content: ''; }
-        }
 
-        @media (prefers-reduced-motion: reduce) {
-            .boot-spinner,
-            .boot-status .dots::after {
-                animation: none;
+        @keyframes dots {
+            0% {
+                content: '';
+            }
+
+            25% {
+                content: '.';
+            }
+
+            50% {
+                content: '..';
+            }
+
+            75% {
+                content: '...';
+            }
+
+            100% {
+                content: '';
             }
         }
+
+        /* =========================================
+           MOBILE RESPONSIVE
+           ========================================= */
+
+        @media (max-width: 768px) {
+            .fullscreen-wrapper {
+                width: 100%;
+                height: 100%;
+                height: 100dvh;
+            }
+        }
+
+        /* =========================================
+           REDUCED MOTION
+           ========================================= */
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
     </style>
 </head>
+
 <body>
 
+    <!-- =========================================
+         GOOGLE APPS SCRIPT APPLICATION
+         ========================================= -->
+
     <div class="fullscreen-wrapper">
+
         <iframe
             id="surveyFrame"
             class="fullscreen-iframe"
@@ -121,37 +241,73 @@
             allowfullscreen
             referrerpolicy="no-referrer-when-downgrade">
         </iframe>
+
     </div>
 
-    <!-- Boot loader overlay -->
-    <div id="bootLoader" role="status" aria-live="polite" aria-label="Loading application">
+    <!-- =========================================
+         BOOT LOADER OVERLAY
+         ========================================= -->
+
+    <div
+        id="bootLoader"
+        role="status"
+        aria-live="polite"
+        aria-label="Loading application">
+
         <div class="boot-spinner"></div>
+
         <div class="boot-status">
             <span>Authenticating</span>
             <span class="dots"></span>
         </div>
+
     </div>
+
+    <!-- =========================================
+         APPLICATION INITIALIZATION
+         ========================================= -->
 
     <script>
         (function () {
+            'use strict';
+
             const frame = document.getElementById('surveyFrame');
             const bootLoader = document.getElementById('bootLoader');
 
             let hidden = false;
+            let fallbackTimer = null;
+
             function hideLoader() {
+
                 if (hidden) return;
+
                 hidden = true;
+
                 bootLoader.classList.add('hidden');
                 frame.classList.add('loaded');
-                setTimeout(() => bootLoader.remove(), 400);
+
+                if (fallbackTimer) {
+                    clearTimeout(fallbackTimer);
+                    fallbackTimer = null;
+                }
+
+                setTimeout(function () {
+                    if (bootLoader.parentNode) {
+                        bootLoader.remove();
+                    }
+                }, 400);
             }
 
-            // Show iframe only once it's fully loaded
-            frame.addEventListener('load', hideLoader);
+            // Hide loader after iframe load event
+            frame.addEventListener('load', hideLoader, {
+                once: true
+            });
 
-            // Safety fallback — hide loader after 8 seconds max
-            const fallbackTimer = setTimeout(hideLoader, 8000);
-            frame.addEventListener('load', () => clearTimeout(fallbackTimer));
+            // Safety fallback: maximum 8 seconds
+            fallbackTimer = setTimeout(function () {
+                hideLoader();
+            }, 8000);
+
         })();
     </script>
 
